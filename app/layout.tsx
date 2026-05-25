@@ -4,6 +4,7 @@ import './globals.css'
 import { AnnouncementBar } from '@/components/layout/AnnouncementBar'
 import { Header } from '@/components/layout/Header'
 import { Footer } from '@/components/layout/Footer'
+import { CookieBanner } from '@/components/shared/CookieBanner'
 
 export const metadata: Metadata = {
   title: 'KLAR — Komplett klädvårdskit',
@@ -18,7 +19,7 @@ export default function RootLayout({
   return (
     <html lang="sv" className={GeistSans.variable}>
       <body className="bg-background text-foreground antialiased">
-        {/* <CookieBanner /> */}
+        <CookieBanner />
         <AnnouncementBar />
         <Header />
         <main>{children}</main>
