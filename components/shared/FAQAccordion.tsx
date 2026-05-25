@@ -52,7 +52,7 @@ export function FAQAccordion({ items, className }: FAQAccordionProps) {
                 isOpen ? 'max-h-[600px] pb-5' : 'max-h-0',
               )}
             >
-              <p className="text-sm text-muted leading-relaxed">{item.answer}</p>
+              <p className="text-sm text-muted leading-relaxed whitespace-pre-line">{item.answer}</p>
             </div>
           </div>
         )

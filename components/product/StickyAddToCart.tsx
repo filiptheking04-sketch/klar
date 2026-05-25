@@ -1,7 +1,7 @@
 'use client'
 
-import { useState } from 'react'
 import { formatPrice } from '@/lib/utils'
+import { useCheckout } from '@/lib/useCheckout'
 
 type StickyAddToCartProps = {
   productId: string
@@ -9,36 +9,8 @@ type StickyAddToCartProps = {
   price: number
 }
 
-type CheckoutResponse = {
-  url: string
-}
-
 export function StickyAddToCart({ productId, productName, price }: StickyAddToCartProps) {
-  const [loading, setLoading] = useState(false)
-  const [error, setError] = useState(false)
-
-  async function handleClick() {
-    setLoading(true)
-    setError(false)
-
-    try {
-      const res = await fetch('/api/checkout', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ productId }),
-      })
-
-      if (!res.ok) {
-        throw new Error(`Checkout failed: ${res.status}`)
-      }
-
-      const data: CheckoutResponse = await res.json()
-      window.location.href = data.url
-    } catch {
-      setError(true)
-      setLoading(false)
-    }
-  }
+  const { loading, error, checkout } = useCheckout(productId)
 
   return (
     <div
@@ -51,7 +23,7 @@ export function StickyAddToCart({ productId, productName, price }: StickyAddToCa
           <p className="text-xs text-muted">{formatPrice(price)}</p>
         </div>
         <button
-          onClick={handleClick}
+          onClick={checkout}
           disabled={loading}
           className="flex-shrink-0 bg-foreground text-white text-sm font-medium px-4 py-2.5 rounded-xl hover:bg-foreground/90 transition-colors disabled:opacity-50 disabled:cursor-not-allowed whitespace-nowrap"
         >

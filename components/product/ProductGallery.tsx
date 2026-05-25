@@ -56,27 +56,27 @@ export function ProductGallery({ images, productName }: ProductGalleryProps) {
       </div>
 
       {/* Thumbnails */}
-      <div className="flex gap-2" role="list" aria-label="Produktbilder">
+      <ul className="flex gap-2 list-none p-0 m-0" aria-label="Produktbilder">
         {images.map((_, i) => (
-          <button
-            key={i}
-            role="listitem"
-            onClick={() => setSelectedIndex(i)}
-            aria-label={`Visa bild ${i + 1}`}
-            aria-pressed={selectedIndex === i}
-            className={cn(
-              'relative flex-1 aspect-square rounded-lg overflow-hidden transition-all',
-              'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground',
-              placeholderColors[i % placeholderColors.length],
-              selectedIndex === i
-                ? 'ring-2 ring-foreground ring-offset-1'
-                : 'opacity-60 hover:opacity-90',
-            )}
-          >
-            <span className="sr-only">Bild {i + 1}</span>
-          </button>
+          <li key={i} className="flex-1">
+            <button
+              onClick={() => setSelectedIndex(i)}
+              aria-label={`Visa bild ${i + 1}`}
+              aria-pressed={selectedIndex === i}
+              className={cn(
+                'relative w-full aspect-square rounded-lg overflow-hidden transition-all',
+                'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground',
+                placeholderColors[i % placeholderColors.length],
+                selectedIndex === i
+                  ? 'ring-2 ring-foreground ring-offset-1'
+                  : 'opacity-60 hover:opacity-90',
+              )}
+            >
+              <span className="sr-only">Bild {i + 1}</span>
+            </button>
+          </li>
         ))}
-      </div>
+      </ul>
     </div>
   )
 }
