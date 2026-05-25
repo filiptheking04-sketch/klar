@@ -44,16 +44,23 @@ export async function POST(req: NextRequest) {
               ? 'KLAR Travel Kit'
               : 'din beställning'
 
-      await resend.emails.send({
-        from,
-        to: email,
-        subject: `Tack för din beställning, ${firstName}!`,
-        html: `<p>Hej ${firstName},</p>
+      try {
+        await resend.emails.send({
+          from,
+          to: email,
+          subject: `Tack för din beställning, ${firstName}!`,
+          html: `<p>Hej ${firstName},</p>
 <p>Tack för att du beställde ${productLabel}! Vi behandlar din beställning och skickar den inom 1 vardag.</p>
 <p>Beställningsnummer: ${sessionId}</p>
 <p>Har du frågor? Kontakta oss på <a href="mailto:hello@klarkit.se">hello@klarkit.se</a></p>
 <p>KLAR</p>`,
-      })
+        })
+      } catch (err) {
+        console.error('Order confirmation email failed', { sessionId, email, err })
+        // Do not rethrow — Stripe must receive 200 to stop retrying
+      }
+    } else {
+      console.warn('Order confirmation skipped: no customer email', { sessionId })
     }
   }
 
