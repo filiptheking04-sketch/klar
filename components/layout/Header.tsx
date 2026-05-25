@@ -1,7 +1,7 @@
 'use client'
 
 import Link from 'next/link'
-import { useState } from 'react'
+import { useState, useRef, useEffect } from 'react'
 import { cn } from '@/lib/utils'
 
 const NAV_LINKS = [
@@ -12,6 +12,16 @@ const NAV_LINKS = [
 
 export function Header() {
   const [menuOpen, setMenuOpen] = useState(false)
+  const hamburgerRef = useRef<HTMLButtonElement>(null)
+  const overlayRef = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    if (menuOpen) {
+      overlayRef.current?.focus()
+    } else {
+      hamburgerRef.current?.focus()
+    }
+  }, [menuOpen])
 
   return (
     <>
@@ -20,9 +30,12 @@ export function Header() {
 
           {/* Mobile: hamburger */}
           <button
+            ref={hamburgerRef}
             className="md:hidden p-2 -ml-2"
             onClick={() => setMenuOpen(true)}
-            aria-label="Öppna meny"
+            aria-label="Meny"
+            aria-expanded={menuOpen}
+            aria-controls="mobile-nav"
           >
             <svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true">
               <path d="M3 6h16M3 11h16M3 16h16" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/>
@@ -51,7 +64,7 @@ export function Header() {
           </nav>
 
           {/* Cart icon (links to product page for MVP) */}
-          <Link href="/produkter/starter-kit" aria-label="Se produkt" className="p-2 -mr-2">
+          <Link href="/produkter/starter-kit" aria-label="Starter Kit — se produkt" className="p-2 -mr-2">
             <svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true">
               <path d="M6 2L3 6v14a2 2 0 002 2h12a2 2 0 002-2V6l-3-4z" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
               <path d="M3 6h16M15 10a4 4 0 01-8 0" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
@@ -62,7 +75,15 @@ export function Header() {
 
       {/* Mobile menu overlay */}
       {menuOpen && (
-        <div className={cn('fixed inset-0 z-50 bg-surface flex flex-col')}>
+        <div
+          ref={overlayRef}
+          id="mobile-nav"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Meny"
+          tabIndex={-1}
+          className={cn('fixed inset-0 z-50 bg-surface flex flex-col')}
+        >
           <div className="flex items-center justify-between px-4 h-16 border-b border-border">
             <Link href="/" className="font-semibold tracking-widest text-xl" onClick={() => setMenuOpen(false)}>
               KLAR

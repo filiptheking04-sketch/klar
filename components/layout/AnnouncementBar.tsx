@@ -4,11 +4,11 @@ import { useState, useEffect } from 'react'
 import { cn } from '@/lib/utils'
 
 export function AnnouncementBar() {
-  const [visible, setVisible] = useState(false)
+  const [visible, setVisible] = useState(true)
 
   useEffect(() => {
     const dismissed = localStorage.getItem('klar-bar-dismissed')
-    if (!dismissed) setVisible(true)
+    if (dismissed) setVisible(false)
   }, [])
 
   function dismiss() {

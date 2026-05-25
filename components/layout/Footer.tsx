@@ -87,7 +87,7 @@ export function Footer() {
             <span className="text-sm text-muted font-medium">Mastercard</span>
           </div>
           <div className="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-4 text-xs text-muted">
-            <span>Org.nr: 556XXX-XXXX</span>
+            <span>Org.nr: 556XXX-XXXX</span>{/* TODO: replace with real org.nr before launch */}
             <span className="hidden sm:inline">·</span>
             <span>© {new Date().getFullYear()} KLAR. Alla rättigheter förbehållna.</span>
           </div>
