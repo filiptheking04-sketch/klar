@@ -27,7 +27,7 @@ export function HowItWorks() {
         <div className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12">
           {STEPS.map((step) => (
             <div key={step.number} className="text-center md:text-left">
-              <span className="text-6xl font-bold text-border leading-none">{step.number}</span>
+              <span className="text-6xl font-bold text-muted leading-none">{step.number}</span>
               <h3 className="mt-4 text-xl font-semibold text-foreground">{step.title}</h3>
               <p className="mt-2 text-muted leading-relaxed">{step.description}</p>
             </div>

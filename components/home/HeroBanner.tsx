@@ -18,7 +18,7 @@ export function HeroBanner() {
                 Beställ ditt kit — 449 kr
               </Button>
               <Button href="#kit" variant="secondary" size="lg">
-                Se vad som ingår ↓
+                Se vad som ingår <span aria-hidden="true">↓</span>
               </Button>
             </div>
             <div className="mt-4">

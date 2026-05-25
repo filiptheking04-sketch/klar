@@ -24,7 +24,7 @@ export function UpsellGrid() {
                 href={`/produkter/${product.slug}`}
                 className="group bg-background border border-border rounded-xl overflow-hidden hover:border-foreground/30 transition-colors"
               >
-                <div className="aspect-square bg-surface flex items-center justify-center border-b border-border">
+                <div className="aspect-square bg-surface flex items-center justify-center border-b border-border" aria-hidden="true">
                   <span className="text-muted text-sm">Produktbild</span>
                 </div>
                 <div className="p-5">

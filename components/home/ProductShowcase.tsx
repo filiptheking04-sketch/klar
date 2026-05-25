@@ -3,6 +3,7 @@ import { getProduct } from '@/lib/products'
 
 export function ProductShowcase() {
   const product = getProduct('starter-kit')
+  if (!product) throw new Error('Product starter-kit not found in product catalog')
 
   return (
     <section id="kit" className="bg-surface py-16 md:py-24 border-y border-border">
@@ -22,29 +23,25 @@ export function ProductShowcase() {
           </div>
 
           <div className="flex-1">
-            {product && (
-              <>
-                <ul className="space-y-4">
-                  {product.contents.map((item) => (
-                    <li key={item.name} className="flex gap-4">
-                      <div className="mt-0.5 w-8 h-8 rounded-full bg-background border border-border flex items-center justify-center flex-shrink-0">
-                        <span className="text-xs text-muted">✓</span>
-                      </div>
-                      <div>
-                        <p className="font-medium text-foreground">{item.name}</p>
-                        <p className="text-sm text-muted mt-0.5">{item.description}</p>
-                      </div>
-                    </li>
-                  ))}
-                </ul>
+            <ul className="space-y-4">
+              {product.contents.map((item) => (
+                <li key={item.name} className="flex gap-4">
+                  <div className="mt-0.5 w-8 h-8 rounded-full bg-background border border-border flex items-center justify-center flex-shrink-0">
+                    <span className="text-xs text-muted">✓</span>
+                  </div>
+                  <div>
+                    <p className="font-medium text-foreground">{item.name}</p>
+                    <p className="text-sm text-muted mt-0.5">{item.description}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
 
-                <div className="mt-8">
-                  <Button href="/produkter/starter-kit" variant="primary" size="lg">
-                    Beställ ditt kit — 449 kr
-                  </Button>
-                </div>
-              </>
-            )}
+            <div className="mt-8">
+              <Button href="/produkter/starter-kit" variant="primary" size="lg">
+                Beställ ditt kit — 449 kr
+              </Button>
+            </div>
           </div>
         </div>
       </div>
