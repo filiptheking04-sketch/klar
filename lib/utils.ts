@@ -6,9 +6,9 @@ export function cn(...inputs: ClassValue[]) {
 }
 
 export function formatPrice(amount: number): string {
-  return `${amount} kr`
+  return new Intl.NumberFormat('sv-SE').format(amount) + ' kr'
 }
 
 export function formatPriceWithLabel(amount: number): string {
-  return `${amount} kr inkl. moms`
+  return new Intl.NumberFormat('sv-SE').format(amount) + ' kr inkl. moms'
 }
