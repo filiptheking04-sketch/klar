@@ -11,7 +11,7 @@ export function StarRating({ rating, count, size = 'md' }: StarRatingProps) {
   const starSize = size === 'sm' ? 'w-4 h-4' : 'w-5 h-5'
 
   return (
-    <div className="flex items-center gap-1.5">
+    <div className="flex items-center gap-1.5" aria-label={`${rating} av 5 stjärnor`}>
       <div className="flex items-center gap-0.5">
         {Array.from({ length: 5 }).map((_, i) => (
           <StarIcon key={i} filled={i < filled} className={starSize} />

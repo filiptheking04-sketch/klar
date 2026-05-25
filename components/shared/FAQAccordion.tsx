@@ -21,7 +21,7 @@ export function FAQAccordion({ items, className }: FAQAccordionProps) {
       {items.map((item, i) => {
         const isOpen = openIndex === i
         return (
-          <div key={i}>
+          <div key={item.question}>
             <button
               className="flex items-center justify-between w-full py-5 text-left gap-4"
               onClick={() => setOpenIndex(isOpen ? null : i)}
@@ -49,7 +49,7 @@ export function FAQAccordion({ items, className }: FAQAccordionProps) {
             <div
               className={cn(
                 'overflow-hidden transition-all duration-200',
-                isOpen ? 'max-h-96 pb-5' : 'max-h-0',
+                isOpen ? 'max-h-[600px] pb-5' : 'max-h-0',
               )}
             >
               <p className="text-sm text-muted leading-relaxed">{item.answer}</p>

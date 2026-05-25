@@ -1,15 +1,19 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import Link from 'next/link'
 import { cn } from '@/lib/utils'
 
 export function CookieBanner() {
   const [visible, setVisible] = useState(false)
+  const acceptRef = useRef<HTMLButtonElement>(null)
 
   useEffect(() => {
     const consent = localStorage.getItem('klar-cookie-consent')
-    if (!consent) setVisible(true)
+    if (!consent) {
+      setVisible(true)
+      setTimeout(() => acceptRef.current?.focus(), 100)
+    }
   }, [])
 
   function accept() {
@@ -42,12 +46,15 @@ export function CookieBanner() {
         </p>
         <div className="flex gap-3">
           <button
+            ref={acceptRef}
+            type="button"
             onClick={accept}
             className="flex-1 bg-foreground text-white text-sm font-medium py-2.5 rounded-xl hover:bg-foreground/90 transition-colors"
           >
             Acceptera
           </button>
           <button
+            type="button"
             onClick={decline}
             className="flex-1 border border-border text-foreground text-sm font-medium py-2.5 rounded-xl hover:bg-border transition-colors"
           >

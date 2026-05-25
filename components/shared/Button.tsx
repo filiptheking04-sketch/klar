@@ -42,11 +42,10 @@ export function Button({
   )
 
   if (href) {
-    return (
-      <Link href={href} className={classes}>
-        {children}
-      </Link>
-    )
+    if (disabled) {
+      return <span className={cn(classes, 'opacity-50 cursor-not-allowed pointer-events-none')}>{children}</span>
+    }
+    return <Link href={href} className={classes}>{children}</Link>
   }
 
   return (
