@@ -15,6 +15,20 @@ export const metadata: Metadata = {
   title: 'KLAR Starter Kit — Komplett klädvårdskit',
   description:
     'Ta bort noppor, ludd och djurhår på några minuter. Noppborttagare, klädborste och resevält i ett snyggt kit. 449 kr — fri frakt.',
+  openGraph: {
+    title: 'KLAR Starter Kit — Komplett klädvårdskit',
+    description:
+      'Ta bort noppor, ludd och djurhår på några minuter. Noppborttagare, klädborste och resevält i ett snyggt kit.',
+    type: 'website',
+    locale: 'sv_SE',
+    images: [{ url: '/opengraph-image', width: 1200, height: 630, alt: 'KLAR Starter Kit' }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'KLAR Starter Kit — 449 kr',
+    description: 'Ta bort noppor, ludd och djurhår på några minuter.',
+    images: ['/opengraph-image'],
+  },
 }
 
 export default function StarterKitPage() {
@@ -79,6 +93,31 @@ export default function StarterKitPage() {
         productId={product.id}
         productName={product.name}
         price={activePrice}
+      />
+
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            '@context': 'https://schema.org',
+            '@type': 'Product',
+            name: product.name,
+            description: product.tagline,
+            brand: { '@type': 'Brand', name: 'KLAR' },
+            offers: {
+              '@type': 'Offer',
+              price: activePrice,
+              priceCurrency: 'SEK',
+              availability: 'https://schema.org/InStock',
+              url: `${process.env.NEXT_PUBLIC_SITE_URL ?? 'https://klarkit.se'}/produkter/starter-kit`,
+            },
+            aggregateRating: {
+              '@type': 'AggregateRating',
+              ratingValue: '4.8',
+              reviewCount: '127',
+            },
+          }),
+        }}
       />
     </>
   )
